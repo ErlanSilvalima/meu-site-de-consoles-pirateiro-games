@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso - GameZone Consoles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-box">
+    <h1>🎮 GameZone</h1>
+    <p class="subtitulo">Entre ou cadastre-se para acessar a loja</p>
+
+    <div class="abas">
+      <button id="aba-login" class="ativa" onclick="mudarAba('login')">Entrar</button>
+      <button id="aba-cadastro" onclick="mudarAba('cadastro')">Cadastrar</button>
+    </div>
+
+    <!-- Formulário de Login -->
+    <form id="form-login" class="auth-form">
+      <input type="email" id="login-email" placeholder="Seu e-mail" required>
+      <input type="password" id="login-senha" placeholder="Sua senha" required>
+      <button type="submit">Entrar na Loja</button>
+    </form>
+
+    <!-- Formulário de Cadastro -->
+    <form id="form-cadastro" class="auth-form oculto">
+      <input type="text" id="cad-nome" placeholder="Seu nome" required>
+      <input type="email" id="cad-email" placeholder="Seu e-mail" required>
+      <input type="password" id="cad-senha" placeholder="Crie uma senha (mín. 6 caracteres)" minlength="6" required>
+      <button type="submit">Criar Conta</button>
+    </form>
+
+    <p id="mensagem-auth" class="msg-erro"></p>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
