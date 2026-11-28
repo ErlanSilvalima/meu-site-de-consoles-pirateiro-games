@@ -12,48 +12,34 @@ export default async function handler(req, res) {
     const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
-      return res.status(500).json({ erro: 'Chaves SUPABASE_URL ou SUPABASE_SERVICE_KEY não encontradas na Vercel.' });
+      return res.status(500).json({ erro: 'Faltam variáveis SUPABASE_URL ou SUPABASE_SERVICE_KEY na Vercel.' });
     }
 
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     const authHeader = req.headers.authorization;
-    if (!authHeader) {
-      return res.status(401).json({ erro: 'Acesso negado. Faça login primeiro.' });
-    }
+    if (!authHeader) return res.status(401).json({ erro: 'Token ausente.' });
 
     const token = authHeader.replace('Bearer ', '');
     const { data: userData, error: authError } = await supabase.auth.getUser(token);
-    if (authError || !userData.user) {
-      return res.status(401).json({ erro: 'Sessão inválida.' });
-    }
+    if (authError || !userData.user) return res.status(401).json({ erro: 'Sessão inválida.' });
 
     if (req.method === 'GET') {
-      const { data, error } = await supabase
-        .from('consoles')
-        .select('*')
-        .order('id', { ascending: true });
+      const { data, error } = await supabase.from('consoles').select('*').order('id', { ascending: true });
       if (error) throw error;
       return res.status(200).json(data);
     }
 
     if (req.method === 'POST') {
       const { nome, marca, preco, imagem_url } = req.body;
-      const { data, error } = await supabase
-        .from('consoles')
-        .insert([{ nome, marca, preco: parseFloat(preco), imagem_url }])
-        .select();
+      const { data, error } = await supabase.from('consoles').insert([{ nome, marca, preco: parseFloat(preco), imagem_url }]).select();
       if (error) throw error;
       return res.status(201).json(data);
     }
 
     if (req.method === 'PUT') {
       const { id, nome, marca, preco, imagem_url } = req.body;
-      const { data, error } = await supabase
-        .from('consoles')
-        .update({ nome, marca, preco: parseFloat(preco), imagem_url })
-        .eq('id', id)
-        .select();
+      const { data, error } = await supabase.from('consoles').update({ nome, marca, preco: parseFloat(preco), imagem_url }).eq('id', id).select();
       if (error) throw error;
       return res.status(200).json(data);
     }
@@ -62,7 +48,7 @@ export default async function handler(req, res) {
       const { id } = req.query;
       const { error } = await supabase.from('consoles').delete().eq('id', id);
       if (error) throw error;
-      return res.status(200).json({ mensagem: 'Console excluído!' });
+      return res.status(200).json({ mensagem: 'Excluído!' });
     }
 
     return res.status(405).json({ erro: 'Método não permitido.' });
